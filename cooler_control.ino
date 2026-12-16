@@ -1,12 +1,12 @@
 // 智慧均溫保冷箱:依上下溫差控制風扇 + EEPROM 記錄 8 小時數據
-// 接線不變:DS18B20 資料線 D2(4.7kΩ 上拉)、MOSFET Gate 經 220Ω 接 D3
+// 接線:DS18B20 資料線 D2(4.7kΩ 上拉)、MOSFET Gate 經 220Ω 接 D9
 #include <OneWire.h>
 #include <DallasTemperature.h>
 #include <EEPROM.h>
 
 // ===== 腳位 =====
 const int ONE_WIRE_PIN = 2;   // DS18B20 資料線
-const int FAN_PIN      = 3;   // MOSFET Gate
+const int FAN_PIN      = 9;   // MOSFET Gate(PWM)
 const int DUMP_PIN     = 4;   // 開機時接 GND:倒出資料
 const int NEW_PIN      = 5;   // 開機時接 GND:清除舊資料、開始新一輪(開始後拔掉)
 const int NOFAN_PIN    = 6;   // 接 GND:對照組,風扇不轉只記錄(整輪都接著)

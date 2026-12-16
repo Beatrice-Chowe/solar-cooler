@@ -68,7 +68,7 @@ figure svg{width:100%;height:auto;display:block}figcaption{font-size:13px;color:
 <li>兩顆探頭校正後,放進同一杯冰水,讀值相差 ≤0.1°C。</li>
 <li>風扇依上下溫差變速:&gt;1.5°C 全速、0.5~1.5°C 低速、&lt;0.5°C 停止。</li>
 <li>EEPROM 能記錄 8 小時(每 5 分鐘一筆,共 96 筆)並完整倒出。</li>
-<li>箱壁只有一個線孔且已封死;上風扇在冷卻架中央往下吹,下風扇在右下角往左吹。</li>
+<li>箱壁只有一個線孔且已封死;保冷劑平放箱底、飲品在中層網架,上風扇在箱頂中央往下吹,下風扇在右下角沿保冷劑表面往左吹。</li>
 </ul>
 
 <h2 id="s0">第 0 階段:工具準備與收貨檢查</h2>
@@ -164,7 +164,7 @@ void loop() {}</code></pre>
 <ul class="check">
 <li>Nano 跨插在麵包板中間溝槽,5V 接紅色電源軌、GND 接藍色電源軌。</li>
 <li>兩支探頭:紅線接紅軌、黑線接藍軌、黃線插 D2 同一列;4.7kΩ 一腳在 D2 列、一腳在紅軌。</li>
-<li>IRLZ44N:字面朝自己、腳朝下,由左到右是 G、D、S。G 經 220Ω 接 D3;G 經 10kΩ 接藍軌;S 接藍軌。</li>
+<li>IRLZ44N:字面朝自己、腳朝下,由左到右是 G、D、S。G 經 220Ω 接 D9;G 經 10kΩ 接藍軌;S 接藍軌。</li>
 <li>兩顆風扇:紅線接紅軌、黑線插 D 腳同一列。</li>
 <li>二極體 ×2:各跨一顆風扇,銀線端接紅軌、另一端接 D 列。</li>
 <li>通電前,電表蜂鳴檔量紅軌對藍軌、D 列對藍軌,兩處都不能響。</li>
@@ -174,12 +174,12 @@ void loop() {}</code></pre>
 <li>上傳下面的測試程式,看序列埠數字,記下風扇剛好能穩定轉動的最小值。</li>
 <li>把 <code>cooler_control.ino</code> 的 <code>PWM_LOW</code> 改成「最小值 + 10」。</li>
 </ul>
-<pre><code>void setup() { Serial.begin(9600); pinMode(3, OUTPUT); }
+<pre><code>void setup() { Serial.begin(9600); pinMode(9, OUTPUT); }
 
 void loop() {
   for (int p = 40; p &lt;= 255; p += 10) {
-    analogWrite(3, 255); delay(300);   // 先全速推一下
-    analogWrite(3, p);
+    analogWrite(9, 255); delay(300);   // 先全速推一下
+    analogWrite(9, p);
     Serial.println(p);
     delay(4000);
   }
@@ -220,7 +220,7 @@ void loop() {
 <g fill="none" class="svg-line" stroke-width="1.25"><path d="M400 212H430" marker-end="url(#pa)"/><path d="M568 188H598" marker-end="url(#pa)"/><path d="M568 232H584V260H598" marker-end="url(#pa)"/><path d="M604 334V308H300V282" marker-end="url(#pa)"/><path d="M484 334V308"/><path d="M368 334V308"/></g>
 <g><rect x="56" y="208" width="112" height="56" rx="8" fill="none" class="svg-line" stroke-width="1.25"/><text x="112" y="232" text-anchor="middle" font-weight="600" class="svg-ink">J1 電源輸入</text><text x="112" y="248" text-anchor="middle" font-size="11.5" class="svg-muted">接 MT3608</text></g>
 <g><rect x="184" y="192" width="216" height="88" rx="8" fill="#2f6fdd" fill-opacity=".12" stroke="#2f6fdd" stroke-width="2"/><text x="292" y="216" text-anchor="middle" font-weight="600" class="svg-ink">Arduino Nano</text><text x="292" y="232" text-anchor="middle" font-size="11.5" class="svg-ink">母座:每排 10P+5P=15P</text><text x="292" y="248" text-anchor="middle" font-size="11.5" class="svg-ink">兩排之間空 5 孔</text><text x="292" y="264" text-anchor="middle" font-size="11.5" class="svg-ink">USB 口朝左</text></g>
-<g><rect x="432" y="176" width="136" height="72" rx="8" fill="none" class="svg-line" stroke-width="1.25"/><text x="500" y="200" text-anchor="middle" font-weight="600" class="svg-ink">IRLZ44N</text><text x="500" y="216" text-anchor="middle" font-size="11.5" class="svg-muted">G 經 220Ω 接 D3</text><text x="500" y="232" text-anchor="middle" font-size="11.5" class="svg-muted">G 經 10kΩ 接 GND</text></g>
+<g><rect x="432" y="176" width="136" height="72" rx="8" fill="none" class="svg-line" stroke-width="1.25"/><text x="500" y="200" text-anchor="middle" font-weight="600" class="svg-ink">IRLZ44N</text><text x="500" y="216" text-anchor="middle" font-size="11.5" class="svg-muted">G 經 220Ω 接 D9</text><text x="500" y="232" text-anchor="middle" font-size="11.5" class="svg-muted">G 經 10kΩ 接 GND</text></g>
 <g><rect x="600" y="84" width="104" height="56" rx="8" fill="none" class="svg-line" stroke-width="1.25"/><text x="652" y="108" text-anchor="middle" font-weight="600" class="svg-ink">模式插座</text><text x="652" y="124" text-anchor="middle" font-size="11.5" class="svg-muted">D4 D5 D6 GND</text></g>
 <g><rect x="600" y="160" width="104" height="56" rx="8" fill="none" class="svg-line" stroke-width="1.25"/><text x="652" y="184" text-anchor="middle" font-weight="600" class="svg-ink">J2 上風扇</text><text x="652" y="200" text-anchor="middle" font-size="11.5" class="svg-muted">附二極體</text></g>
 <g><rect x="600" y="232" width="104" height="56" rx="8" fill="none" class="svg-line" stroke-width="1.25"/><text x="652" y="256" text-anchor="middle" font-weight="600" class="svg-ink">J3 下風扇</text><text x="652" y="272" text-anchor="middle" font-size="11.5" class="svg-muted">附二極體</text></g>
@@ -228,7 +228,7 @@ void loop() {
 <g><rect x="432" y="336" width="104" height="56" rx="8" fill="none" class="svg-line" stroke-width="1.25"/><text x="484" y="360" text-anchor="middle" font-weight="600" class="svg-ink">J4 上探頭</text><text x="484" y="376" text-anchor="middle" font-size="11.5" class="svg-muted">VCC、DQ、GND</text></g>
 <g><rect x="552" y="336" width="104" height="56" rx="8" fill="none" class="svg-line" stroke-width="1.25"/><text x="604" y="360" text-anchor="middle" font-weight="600" class="svg-ink">J5 下探頭</text><text x="604" y="376" text-anchor="middle" font-size="11.5" class="svg-muted">VCC、DQ、GND</text></g>
 </svg>
-<figcaption>萬用板分區 · 9×15 cm。端子全部靠板邊、開口朝外;Nano 的 D3 往右經 MOSFET 接兩個風扇端子,兩個探頭端子由下方經 4.7kΩ 上拉後接 D2。</figcaption>
+<figcaption>萬用板分區 · 9×15 cm。端子全部靠板邊、開口朝外;Nano 的 D9 往右經 MOSFET 接兩個風扇端子,兩個探頭端子由下方經 4.7kΩ 上拉後接 D2。</figcaption>
 </figure>
 <p><strong>焊接順序</strong></p>
 <ul class="check">
@@ -246,7 +246,7 @@ void loop() {
 <tr><td>Nano 5V 腳</td><td>5V 軌</td></tr><tr><td>Nano GND 腳</td><td>GND 軌</td></tr>
 <tr><td>J4、J5 的 VCC</td><td>5V 軌</td></tr><tr><td>J4、J5 的 GND</td><td>GND 軌</td></tr>
 <tr><td>J4、J5 的 DQ</td><td>Nano D2</td></tr><tr><td>4.7kΩ</td><td>一端 D2、另一端 5V 軌</td></tr>
-<tr><td>Nano D3</td><td>220Ω → IRLZ44N 的 G</td></tr><tr><td>IRLZ44N 的 G</td><td>10kΩ → GND 軌</td></tr>
+<tr><td>Nano D9</td><td>220Ω → IRLZ44N 的 G</td></tr><tr><td>IRLZ44N 的 G</td><td>10kΩ → GND 軌</td></tr>
 <tr><td>IRLZ44N 的 S</td><td>GND 軌</td></tr><tr><td>J2、J3 的 +</td><td>5V 軌</td></tr>
 <tr><td>J2、J3 的 −</td><td>IRLZ44N 的 D</td></tr><tr><td>二極體 ×2</td><td>銀線端接 5V 軌、另一端接 D(各跨一個風扇端子)</td></tr>
 <tr><td>模式插座</td><td>D4、D5、D6、GND、GND</td></tr>
@@ -263,60 +263,63 @@ void loop() {
 </ul>
 
 <h2 id="s5">第 5 階段:箱體加工</h2>
-<p>風扇採中央配置:上風扇綁在冷卻架正中央下方往下吹,下風扇放在箱底右下角往左吹;箱壁除了一個線孔,不開任何孔。</p>
+<p>依小論文的中央配置:3 kg 凝膠保冷劑平放箱底,飲品放在中層網架上;上風扇裝在箱頂中央往下吹,下風扇在右下角沿保冷劑表面往左吹。兩顆風扇都在箱內,箱壁只留一個穿線孔。</p>
 <figure>
-<svg viewBox="0 0 760 320" role="img" aria-label="保冷箱正面剖面圖" font-size="13">
+<svg viewBox="0 0 760 300" role="img" aria-label="保冷箱正面剖面圖" font-size="13">
 <defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f6fdd"/></marker></defs>
 <rect x="108" y="20" width="430" height="262" rx="4" fill="none" class="svg-line" stroke-width="1.25"/>
 <rect x="120" y="32" width="406" height="238" fill="none" class="svg-line" stroke-width="1"/>
-<line x1="148" x2="498" y1="144" y2="144" class="svg-line" stroke-width="2" stroke-dasharray="6 4"/>
-<rect x="156" y="102" width="134" height="40" rx="6" fill="#2f6fdd" fill-opacity=".12" stroke="#2f6fdd" stroke-width="1.25"/><text x="223" y="126" text-anchor="middle" class="svg-ink">保冷劑</text>
-<rect x="356" y="102" width="134" height="40" rx="6" fill="#2f6fdd" fill-opacity=".12" stroke="#2f6fdd" stroke-width="1.25"/><text x="423" y="126" text-anchor="middle" class="svg-ink">保冷劑</text>
-<text x="323" y="82" text-anchor="middle" font-size="11.5" class="svg-muted">吸氣口</text>
-<rect x="295" y="146" width="56" height="28" rx="4" fill="none" class="svg-line" stroke-width="1.25"/><text x="323" y="164" text-anchor="middle" font-size="11.5" class="svg-ink">上風扇</text>
-<rect x="200" y="230" width="100" height="36" rx="6" fill="none" class="svg-line" stroke-width="1.25"/><text x="250" y="252" text-anchor="middle" class="svg-ink">物品</text>
-<rect x="470" y="200" width="28" height="56" rx="4" fill="none" class="svg-line" stroke-width="1.25"/>
-<g fill="none" stroke="#2f6fdd" stroke-width="1.5"><path d="M323 94V138" marker-end="url(#aa)"/><path d="M323 176V210" marker-end="url(#aa)"/><path d="M466 220H134V100" marker-end="url(#aa)"/></g>
-<circle cx="183" cy="188" r="5" fill="none" class="svg-line" stroke-width="1.5"/><text x="183" y="176" text-anchor="middle" font-size="11.5" class="svg-ink">上探頭</text>
-<circle cx="162" cy="246" r="5" fill="none" class="svg-line" stroke-width="1.5"/><text x="162" y="266" text-anchor="middle" font-size="11.5" class="svg-ink">下探頭</text>
-<circle cx="532" cy="52" r="3" class="svg-muted"/><line x1="538" x2="546" y1="52" y2="52" class="svg-line"/><text x="550" y="56" font-size="11.5" class="svg-ink">線孔:只開這一個,穿線後封死</text>
-<line x1="500" x2="546" y1="144" y2="144" class="svg-line" stroke-dasharray="3 3"/><text x="550" y="148" font-size="11.5" class="svg-ink">冷卻架:兩側各留 2 cm 回風縫</text>
-<line x1="500" x2="546" y1="228" y2="228" class="svg-line" stroke-dasharray="3 3"/><text x="550" y="232" font-size="11.5" class="svg-ink">下風扇:往左吹,墊高約 1 cm</text>
-<line x1="92" x2="92" y1="144" y2="270" class="svg-line"/><line x1="86" x2="98" y1="144" y2="144" class="svg-line"/><line x1="86" x2="98" y1="270" y2="270" class="svg-line"/><text x="84" y="211" text-anchor="end" font-size="11.5" class="svg-muted">約 9 cm</text>
+<rect x="166" y="234" width="314" height="34" rx="6" fill="#2f6fdd" fill-opacity=".12" stroke="#2f6fdd" stroke-width="1.25"/><text x="323" y="256" text-anchor="middle" class="svg-ink">凝膠保冷劑 3 kg</text>
+<line x1="172" x2="480" y1="167" y2="167" class="svg-line" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="178" y="97" width="50" height="68" rx="6" fill="none" class="svg-line" stroke-width="1.25"/><text x="203" y="135" text-anchor="middle" font-size="11.5" class="svg-ink">飲品</text>
+<rect x="238" y="97" width="50" height="68" rx="6" fill="none" class="svg-line" stroke-width="1.25"/><text x="263" y="135" text-anchor="middle" font-size="11.5" class="svg-ink">飲品</text>
+<rect x="358" y="97" width="50" height="68" rx="6" fill="none" class="svg-line" stroke-width="1.25"/><text x="383" y="135" text-anchor="middle" font-size="11.5" class="svg-ink">飲品</text>
+<rect x="418" y="97" width="50" height="68" rx="6" fill="none" class="svg-line" stroke-width="1.25"/><text x="443" y="135" text-anchor="middle" font-size="11.5" class="svg-ink">飲品</text>
+<rect x="303" y="34" width="40" height="22" rx="4" fill="none" class="svg-line" stroke-width="1.25"/>
+<rect x="488" y="234" width="30" height="34" rx="4" fill="none" class="svg-line" stroke-width="1.25"/>
+<g fill="none" stroke="#2f6fdd" stroke-width="1.5"><path d="M323 60V150" marker-end="url(#aa)"/><path d="M484 226H140V52H500V220" marker-end="url(#aa)"/></g>
+<circle cx="196" cy="80" r="5" fill="none" class="svg-line" stroke-width="1.5"/><text x="206" y="84" font-size="11.5" class="svg-ink">上探頭</text>
+<circle cx="196" cy="208" r="5" fill="none" class="svg-line" stroke-width="1.5"/><text x="206" y="212" font-size="11.5" class="svg-ink">下探頭</text>
+<line x1="345" x2="546" y1="45" y2="45" class="svg-line" stroke-dasharray="3 3"/><text x="550" y="49" font-size="11.5" class="svg-ink">上風扇:箱頂中央往下吹</text>
+<circle cx="532" cy="70" r="3" class="svg-muted"/><line x1="538" x2="546" y1="70" y2="70" class="svg-line"/><text x="550" y="74" font-size="11.5" class="svg-ink">線孔:只開這一個,穿線後封死</text>
+<line x1="482" x2="546" y1="167" y2="167" class="svg-line" stroke-dasharray="3 3"/><text x="550" y="171" font-size="11.5" class="svg-ink">網架:架面離箱底約 10 cm</text>
+<line x1="520" x2="546" y1="251" y2="251" class="svg-line" stroke-dasharray="3 3"/><text x="550" y="255" font-size="11.5" class="svg-ink">下風扇:沿保冷劑表面往左吹</text>
+<line x1="92" x2="92" y1="167" y2="270" class="svg-line"/><line x1="86" x2="98" y1="167" y2="167" class="svg-line"/><line x1="86" x2="98" y1="270" y2="270" class="svg-line"/><text x="84" y="222" text-anchor="end" font-size="11.5" class="svg-muted">約 10 cm</text>
 </svg>
-<figcaption>保冷箱正面剖面 · 中央配置風扇。上風扇從保冷劑中央的吸氣口抽冷空氣往下吹,下風扇把箱底空氣推向左側,再從冷卻架兩側的縫隙回到保冷劑;圖中只畫左側回風,右側縫隙同樣會回風。</figcaption>
+<figcaption>保冷箱正面剖面 · 中央配置(與小論文圖五相同)。下風扇把冷空氣沿保冷劑表面吹向左側,氣流沿左壁上升、經頂部流向右側後下沉;上風扇把上層空氣往下壓進飲品區。</figcaption>
 </figure>
-<p><strong>箱內高度分配(以內高 17 cm 為例,依實測調整)</strong></p>
+<p><strong>箱內高度分配(依小論文箱體內高 23 cm)</strong></p>
 <table><thead><tr><th>由下往上</th><th>高度</th></tr></thead><tbody>
-<tr><td>物品區(含下風扇)</td><td>約 9 cm</td></tr><tr><td>冷卻架(含架腳)</td><td>約 1.5 cm</td></tr>
-<tr><td>保冷劑(平放)</td><td>約 3 cm</td></tr><tr><td>上方空間</td><td>約 3 cm</td></tr>
+<tr><td>凝膠保冷劑(平放)</td><td>0~3.5 cm</td></tr><tr><td>冷空氣通道(下探頭在這層)</td><td>3.5~10 cm</td></tr>
+<tr><td>網架與飲品區</td><td>10~19 cm</td></tr><tr><td>上層空間(上探頭、上風扇)</td><td>19~23 cm</td></tr>
 </tbody></table>
-<p><strong>內襯與冷卻架</strong></p>
+<p><strong>內襯、保冷劑與網架</strong></p>
 <ul class="check">
-<li>量箱子實際內徑長×寬×高並記錄(B04 標示約 41×29×17 cm)。</li>
+<li>量箱子實際內徑長×寬×高並記錄。小論文寫的是內部約 35×25×23 cm、壁厚 3 cm,實際箱子不同時,論文和本頁都要改成實測值。</li>
 <li>箱內擦乾淨、擦乾。</li>
 <li>鋁箔膠帶橫向一條條貼滿四面內壁、底部和蓋子內側,每條重疊約 1 cm,邊角壓平。</li>
-<li>做 4 根約 9 cm 高的支柱(保麗龍塊、倒扣的紙杯或空的小塑膠瓶皆可),熱熔膠黏在箱底四角。</li>
-<li>冷卻架放上支柱,確認不晃;兩個長邊與箱壁各留約 2 cm 縫,這是空氣回到上層的通道。</li>
+<li>保冷劑冷凍 24 小時後平放箱底中央,左右各留約 4 cm 通道(右側通道要放得下下風扇)。</li>
+<li>做 4 根支柱(保麗龍塊、倒扣的紙杯或空的小塑膠瓶皆可),放在保冷劑兩側的通道裡,讓網架架面離箱底約 10 cm。</li>
+<li>網架放上支柱,確認不晃;左側離箱壁約 4.5 cm、右側約 4 cm,這是空氣上下循環的通道。</li>
 </ul>
 <p><strong>風扇安裝</strong></p>
 <ul class="check">
-<li>上風扇:用束帶綁在冷卻架正中央的下方,出風面朝下(看第 2 階段貼的箭頭)。</li>
-<li>放保冷劑時,冷卻架中央留約 5×5 cm 空位,讓上風扇吸得到冷空氣。</li>
-<li>下風扇:放在箱底右下角、離右壁約 2 cm,出風面朝左;底下墊約 1 cm 的保麗龍塊,用熱熔膠固定。</li>
-<li>上風扇出風口正下方留約 3 cm 空間,物品不要擋住;下風扇往左的路線上也不要擺物品。</li>
+<li>上風扇:用熱熔膠黏在箱蓋內側正中央,出風面朝下(看第 2 階段貼的箭頭)。風扇線沿蓋子貼到線孔那一側,留足夠長度,開蓋時不會被拉扯。</li>
+<li>下風扇:放在箱底右側通道、緊貼保冷劑右端,出風面朝左,讓風貼著保冷劑表面吹;用熱熔膠固定在箱底。</li>
+<li>網架中央、上風扇正下方不要放飲品,留一條讓氣流往下的空隙。</li>
+<li>左右兩側通道不要塞東西,氣流要從這裡上下循環。</li>
 </ul>
 <p><strong>探頭固定</strong></p>
 <ul class="check">
-<li>上探頭:冷卻架下方約 3 cm、離中央約 10 cm,不要正對上風扇出風口。</li>
-<li>下探頭:箱底左側、離底約 2 cm、離壁約 3 cm。</li>
-<li>用束帶把探頭線綁在支柱或冷卻架上,金屬頭懸空,不碰箱壁、保冷劑和物品。</li>
+<li>上探頭:飲品區上方、離箱底約 19 cm 以上(小論文的上層取樣高度),不要正對上風扇出風口。</li>
+<li>下探頭:保冷劑上方的通道、離箱底約 5~6 cm(小論文的下層取樣高度在 6 cm 以下),不要碰到保冷劑。</li>
+<li>用束帶把探頭線綁在支柱或網架上,金屬頭懸空,不碰箱壁、保冷劑和飲品。</li>
 <li>量好兩支探頭到箱底的高度並記錄,作品說明書會用到。</li>
 </ul>
 <p><strong>線孔</strong></p>
 <ul class="check">
-<li>在右側箱壁、蓋子下方約 3 cm 處,用十字起子旋轉戳出一個約 1.2 cm 的孔(4 條線都要穿過)。不要用烙鐵燙保麗龍,會產生有毒煙。</li>
-<li>2 條風扇線、2 條探頭線從孔穿出,箱內留足夠長度,不要拉緊。</li>
+<li>在右側箱壁、蓋子下方約 3 cm 處,用十字起子旋轉戳出一個孔,大小剛好讓 4 條線(2 條風扇線、2 條探頭線)穿過,約 1~1.2 cm。不要用烙鐵燙保麗龍,會產生有毒煙。</li>
+<li>4 條線從孔穿出,箱內留足夠長度,不要拉緊。</li>
 <li>孔的內外兩側用熱熔膠填滿,再各貼一塊鋁箔膠帶封口。</li>
 <li>箱內的線用鋁箔膠帶貼在牆上,不要垂在風道中。</li>
 <li>蓋上蓋子,沿四周檢查有沒有明顯縫隙。</li>
@@ -348,12 +351,12 @@ void loop() {
 <li>裝上電池:TP4056 燈號正常,J1 量到 5.0V,Nano 電源燈亮。</li>
 <li>D5 接 GND 後重開(清空記錄),開機後拔掉 D5。</li>
 <li>手握上探頭:兩顆風扇全速;放開後慢慢降到低速、停止。</li>
-<li>用衛生紙確認上風扇往下吹、下風扇往左吹。</li>
+<li>用衛生紙確認上風扇往下吹、下風扇沿保冷劑表面往左吹。</li>
 </ul>
 <p><strong>冷箱試跑(1 小時)</strong></p>
 <ul class="check">
-<li>保冷劑冷凍 24 小時後平放在冷卻架上,中央留風扇吸氣口。</li>
-<li>下層放物品,或用幾瓶裝滿水的寶特瓶當假負載,不擋風道。</li>
+<li>保冷劑冷凍 24 小時後平放箱底,左右各留約 4 cm 通道。</li>
+<li>網架上放飲品,或用幾瓶裝滿水的寶特瓶當假負載;中央和兩側通道不要擋住。</li>
 <li>D5 接 GND 重開後拔掉 D5,蓋上蓋子,開始計時。</li>
 <li>開始、15、30、45、60 分鐘各量一次電池電壓並記錄。</li>
 <li>1 小時後:取下電池 → D4 接 GND → USB 接電腦 → 開序列埠(9600)→ 應印出 12 筆資料和 <code>done</code>。沒有輸出就按 Nano 的 RESET 鈕。</li>
@@ -369,8 +372,8 @@ void loop() {
 <li>材料全家福:所有零件排開一起拍。</li>
 <li>冰水校正:兩支探頭泡在冰水杯中。</li>
 <li>麵包板測試電路(上方俯拍)。</li>
-<li>萬用板正面與背面焊點。</li>
-<li>箱內配置:開蓋俯拍冷卻架、兩顆風扇、兩支探頭的位置。</li>
+<li>萬用板正面與背面焊點(小論文圖八)。</li>
+<li>箱內配置:開蓋俯拍保冷劑、網架、兩顆風扇、兩支探頭的位置(小論文圖六)。</li>
 <li>外部電路盒與太陽能板。</li>
 <li>試運轉時的序列埠畫面截圖,以及倒出的資料。</li>
 </ul>
