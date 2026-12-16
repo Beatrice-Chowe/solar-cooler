@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智慧型太陽能保冷箱 實體製作流程</title>
+<style>
+:root{--ink:#1f2328;--muted:#59636e;--line:#d1d9e0;--soft:#f6f8fa;--accent:#2f6fdd;--accent-bg:#e8f0fd}
+@media (prefers-color-scheme:dark){:root{--ink:#e6edf3;--muted:#9198a1;--line:#3d444d;--soft:#151b23;--accent:#6ea8ff;--accent-bg:#14243d}body{background:#0d1117}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;color:var(--ink);line-height:1.75;font-size:16px}
+main{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:28px;margin:0 0 4px;line-height:1.35}
+h2{font-size:21px;margin:44px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+.meta{color:var(--muted);font-size:14px;margin-bottom:20px}
+nav{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:20px 0}
+nav a{color:var(--accent);text-decoration:none}nav ol{margin:6px 0;padding-left:22px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);white-space:nowrap}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--soft);padding:1px 5px;border-radius:4px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto}pre code{background:none;padding:0}
+ul.check{list-style:none;padding-left:4px}ul.check li{margin:6px 0;display:flex;gap:10px;align-items:flex-start}
+ul.check input{margin-top:6px;width:17px;height:17px;flex:none;accent-color:var(--accent)}
+ul.check li.done span{color:var(--muted);text-decoration:line-through}
+figure{margin:18px 0;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--soft)}
+figure svg{width:100%;height:auto;display:block}figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.tag{display:inline-block;font-size:13px;padding:0 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.tag.doing{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.svg-ink{fill:var(--ink)}.svg-muted{fill:var(--muted)}.svg-line{stroke:var(--muted)}
+#reset{font-size:13px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>智慧型太陽能保冷箱 實體製作流程</h1>
+<p class="meta">更新日期 2026-12-16 · 勾選項目會記在這台裝置的瀏覽器裡 <button id="reset" type="button">清除勾選</button></p>
+
+<nav><strong>目錄</strong><ol>
+<li><a href="#s-progress">目前進度與完成標準</a></li>
+<li><a href="#s0">第 0 階段:工具準備與收貨檢查</a></li>
+<li><a href="#s1">第 1 階段:讀取下探頭位址與探頭校正</a></li>
+<li><a href="#s2">第 2 階段:模組前處理</a></li>
+<li><a href="#s3">第 3 階段:麵包板整機測試</a></li>
+<li><a href="#s4">第 4 階段:9×15 萬用板佈局與焊接</a></li>
+<li><a href="#s5">第 5 階段:箱體加工</a></li>
+<li><a href="#s6">第 6 階段:外部電路安裝與配線</a></li>
+<li><a href="#s7">第 7 階段:整機通電與試運轉</a></li>
+<li><a href="#s-after">完成後:實驗前檢查與拍照紀錄</a></li>
+<li><a href="#s-faq">常見問題排查</a></li>
+</ol></nav>
+
+<h2 id="s-progress">目前進度與完成標準</h2>
+<p>材料已全部買齊,上探頭位址已讀出,程式 <code>cooler_control.ino</code> 已寫好,只差下探頭位址和校正值。從第 0 階段做到第 7 階段,約需 17~21 小時。</p>
+<table><thead><tr><th>階段</th><th>內容</th><th>預估時間</th><th>狀態</th></tr></thead><tbody>
+<tr><td>第 0 階段</td><td>工具準備與收貨檢查</td><td>1 小時</td><td><span class="tag">未開始</span></td></tr>
+<tr><td>第 1 階段</td><td>下探頭位址與探頭校正</td><td>1 小時</td><td><span class="tag doing">進行中</span></td></tr>
+<tr><td>第 2 階段</td><td>模組前處理</td><td>2 小時</td><td><span class="tag">未開始</span></td></tr>
+<tr><td>第 3 階段</td><td>麵包板整機測試</td><td>2~3 小時</td><td><span class="tag">未開始</span></td></tr>
+<tr><td>第 4 階段</td><td>9×15 萬用板焊接</td><td>4~6 小時</td><td><span class="tag">未開始</span></td></tr>
+<tr><td>第 5 階段</td><td>箱體加工</td><td>3 小時</td><td><span class="tag">未開始</span></td></tr>
+<tr><td>第 6 階段</td><td>外部電路安裝與配線</td><td>2 小時</td><td><span class="tag">未開始</span></td></tr>
+<tr><td>第 7 階段</td><td>整機通電與試運轉</td><td>2~3 小時</td><td><span class="tag">未開始</span></td></tr>
+</tbody></table>
+<p>實體完成的標準:</p>
+<ul>
+<li>不接電腦,只靠 18650 電池與太陽能板供電,Nano 自動量溫、控制風扇。</li>
+<li>兩顆探頭校正後,放進同一杯冰水,讀值相差 ≤0.1°C。</li>
+<li>風扇依上下溫差變速:&gt;1.5°C 全速、0.5~1.5°C 低速、&lt;0.5°C 停止。</li>
+<li>EEPROM 能記錄 8 小時(每 5 分鐘一筆,共 96 筆)並完整倒出。</li>
+<li>箱壁只有一個線孔且已封死;上風扇在冷卻架中央往下吹,下風扇在右下角往左吹。</li>
+</ul>
+
+<h2 id="s0">第 0 階段:工具準備與收貨檢查</h2>
+<p>先確認工具齊全、每個零件規格正確,避免焊好才發現壞品或買錯。</p>
+<p><strong>工具</strong>:電烙鐵(30~60W)與烙鐵架、焊錫絲、吸錫線、三用電表、斜口鉗、剝線鉗或美工刀、熱熔膠槍、鋁箔膠帶、束帶、直尺、鉛筆、紙膠帶(標記用)、小一字與十字起子。</p>
+<p><strong>收貨檢查</strong></p>
+<ul class="check">
+<li>萬用板:用尺量 10 個孔的中心距,應為 25.4 mm(孔距 2.54 mm)。9×15 cm 約 35×58 孔。</li>
+<li>18650 電池:電表量電壓,3.6~4.2V 為正常,低於 3V 不要使用。</li>
+<li>太陽能板:陽光下量開路電壓,約 5~7V,超過 7V 不可接 TP4056;確認哪端是正極。</li>
+<li>風扇 ×2:剪線前先插 USB 充電器,兩顆都會轉。</li>
+<li>TP4056 ×2:Type-C 接手機充電器,裝上電池後紅燈亮。</li>
+<li>Nano:USB 接電腦,裝置管理員看得到 COM 埠;看不到就安裝 CH340 驅動程式。</li>
+<li>排母 5P、10P:Nano 的針插得進去,間距 2.54 mm。</li>
+<li>KF301 端子:2P ×5、3P ×3,兩針間隔剛好跨 2 個萬用板孔(5.08 mm)。</li>
+<li>IRLZ44N ×2、二極體 ×4(學校提供)。</li>
+<li>電阻色碼:220Ω = 紅紅棕、10kΩ = 棕黑橙、4.7kΩ = 黃紫紅,不確定就用電表歐姆檔量。</li>
+</ul>
+<p><strong>安全</strong>:焊接時開窗通風,烙鐵不用時放回烙鐵架;焊接或接線時不要裝電池;MT3608 調好 5V 之前不接 Nano。</p>
+
+<h2 id="s1">第 1 階段:讀取下探頭位址與探頭校正</h2>
+<p>一次只接一顆探頭,讀到的位址就是那一顆的;讀完兩顆後用冰水校正,讓兩個讀值可以互相比較。</p>
+<p>上探頭位址(已完成):<code>{0x28, 0x2E, 0xD1, 0x48, 0x74, 0x25, 0x0B, 0xBB}</code></p>
+<p><strong>讀取下探頭位址</strong></p>
+<ul class="check">
+<li>麵包板上只接「下」探頭:紅線接 Nano 5V、黑線接 GND、黃(或白)線接 D2,4.7kΩ 接在 D2 與 5V 之間。</li>
+<li>上傳下面的掃描程式,開序列埠監控視窗(9600)。</li>
+<li>抄下印出的 <code>{0x28, …}</code>,確認和上探頭位址不同。</li>
+<li>用紙膠帶在兩支探頭的線上標「上」「下」。</li>
+<li>把位址填進 <code>cooler_control.ino</code> 的 <code>bottomAddr</code>。</li>
+</ul>
+<pre><code>#include &lt;OneWire.h&gt;
+OneWire ow(2);
+
+void setup() {
+  Serial.begin(9600);
+  byte a[8];
+  while (ow.search(a)) {
+    Serial.print("{");
+    for (int i = 0; i &lt; 8; i++) {
+      Serial.print("0x");
+      if (a[i] &lt; 16) Serial.print("0");
+      Serial.print(a[i], HEX);
+      if (i &lt; 7) Serial.print(", ");
+    }
+    Serial.println("}");
+  }
+  Serial.println("done");
+}
+
+void loop() {}</code></pre>
+<p><strong>冰水校正</strong></p>
+<ul class="check">
+<li>兩支探頭都接上:三條線各自並聯,資料線共用 D2,只用一顆 4.7kΩ。</li>
+<li>杯子裝滿冰塊再加水,攪拌 1 分鐘,冰要比水多。</li>
+<li>兩支探頭一起放進杯子中央,不碰杯底和杯壁,等 10 分鐘。</li>
+<li>把 <code>cooler_control.ino</code> 的 <code>LOG_MS</code> 暫時改成 <code>10000</code>(10 秒一筆),上傳後 D5 接 GND 開機,序列埠會每 10 秒印一行。</li>
+<li>記下 5 筆讀值,各算平均。冰水是 0°C,所以 <code>TOP_OFFSET = 0 − 上探頭平均</code>、<code>BOTTOM_OFFSET = 0 − 下探頭平均</code>。例如上探頭平均 0.31°C,就填 <code>-0.31</code>。</li>
+<li>填好兩個校正值,<code>LOG_MS</code> 改回 <code>300000</code>,重新上傳,再泡一次冰水確認兩個讀值相差 ≤0.1°C。</li>
+</ul>
+
+<h2 id="s2">第 2 階段:模組前處理</h2>
+<p>焊萬用板之前,先把板外的模組焊好線、把升壓調到 5.0V,之後組裝只剩鎖端子。</p>
+<p><strong>風扇 ×2</strong></p>
+<ul class="check">
+<li>剪掉 USB 頭,線留最長。剝開外皮約 3 cm,裡面通常是紅、黑兩條;若有白、綠資料線,直接剪短不用。</li>
+<li>紅、黑線各剝 5 mm,銅絲扭緊、沾錫。</li>
+<li>用紙膠帶標「上風扇」「下風扇」。</li>
+<li>測風向:接 5V 讓風扇轉,拿一小張衛生紙靠近,吸過去的一面是進風、吹開的一面是出風,在出風面貼紙膠帶標箭頭。</li>
+</ul>
+<p><strong>DS18B20 ×2</strong></p>
+<ul class="check"><li>線頭剝 5 mm、扭緊、沾錫,方便鎖進端子。</li></ul>
+<p><strong>太陽能板</strong></p>
+<ul class="check"><li>沒有引線的話,在正負焊點各焊一條約 1~1.5 m 的線(紅正、黑負),讓板子能放到陽光下、箱子留在陰影處。</li></ul>
+<p><strong>TP4056(有保護版)</strong></p>
+<ul class="check">
+<li>IN+/IN−(Type-C 旁的焊點):太陽能板紅線接 IN+、黑線接 IN−。</li>
+<li>B+/B−:電池座紅線接 B+、黑線接 B−。</li>
+<li>OUT+/OUT−:各焊一條約 10 cm 的線,接到 MT3608 的 VIN+/VIN−。</li>
+</ul>
+<p><strong>MT3608 調壓(一定要先調好)</strong></p>
+<ul class="check">
+<li>VIN+/VIN− 接 TP4056 的 OUT+/OUT−,VOUT 先不接任何東西。</li>
+<li>裝上電池,電表量 VOUT+ 與 VOUT− 之間的電壓。</li>
+<li>用小一字起子轉藍色電位器,調到 5.0V(±0.1V)。要轉好幾圈才會開始變化是正常的;轉很多圈都沒變就反方向轉。</li>
+<li>VOUT+ 焊約 20 cm 紅線、VOUT− 焊黑線,線頭沾錫,貼紙膠帶標「5V」「GND」。</li>
+<li>取下電池。之後每次重新焊接或換電池,都再量一次 VOUT。</li>
+</ul>
+
+<h2 id="s3">第 3 階段:麵包板整機測試</h2>
+<p>焊接前在麵包板把所有功能測過一次;麵包板通過,焊完出問題就只可能是焊接本身。</p>
+<p><strong>接線(先用 USB 供電,不接 MT3608)</strong></p>
+<ul class="check">
+<li>Nano 跨插在麵包板中間溝槽,5V 接紅色電源軌、GND 接藍色電源軌。</li>
+<li>兩支探頭:紅線接紅軌、黑線接藍軌、黃線插 D2 同一列;4.7kΩ 一腳在 D2 列、一腳在紅軌。</li>
+<li>IRLZ44N:字面朝自己、腳朝下,由左到右是 G、D、S。G 經 220Ω 接 D3;G 經 10kΩ 接藍軌;S 接藍軌。</li>
+<li>兩顆風扇:紅線接紅軌、黑線插 D 腳同一列。</li>
+<li>二極體 ×2:各跨一顆風扇,銀線端接紅軌、另一端接 D 列。</li>
+<li>通電前,電表蜂鳴檔量紅軌對藍軌、D 列對藍軌,兩處都不能響。</li>
+</ul>
+<p><strong>找出風扇最低轉速(PWM_LOW)</strong></p>
+<ul class="check">
+<li>上傳下面的測試程式,看序列埠數字,記下風扇剛好能穩定轉動的最小值。</li>
+<li>把 <code>cooler_control.ino</code> 的 <code>PWM_LOW</code> 改成「最小值 + 10」。</li>
+</ul>
+<pre><code>void setup() { Serial.begin(9600); pinMode(3, OUTPUT); }
+
+void loop() {
+  for (int p = 40; p &lt;= 255; p += 10) {
+    analogWrite(3, 255); delay(300);   // 先全速推一下
+    analogWrite(3, p);
+    Serial.println(p);
+    delay(4000);
+  }
+}</code></pre>
+<p><strong>功能測試</strong></p>
+<ul class="check">
+<li><code>cooler_control.ino</code> 的 <code>LOG_MS</code> 暫設 <code>10000</code>,上傳。D5 接 GND 後通電,開機後拔掉 D5。</li>
+<li>序列埠每 10 秒一行 <code>min,top,bottom,diff,pwm</code>,兩個溫度接近室溫。</li>
+<li>手握「上」探頭,溫差超過 1.5°C 時 pwm 變 255、風扇全速;放開後依序降到低速、停止。</li>
+<li>D6 接 GND 重開:不管怎麼握探頭,風扇都不轉(對照組模式)。</li>
+<li>D4 接 GND 重開:印出剛才的記錄和 <code>done</code>(倒資料模式)。</li>
+</ul>
+<p><strong>改用電池供電</strong></p>
+<ul class="check">
+<li>拔掉 USB,MT3608 的 5V、GND 接紅軌、藍軌,裝上電池:Nano 電源燈亮、風扇照常反應。</li>
+<li>USB 和 MT3608 不可同時接在 5V 軌上;要接 USB 時,先取下電池。</li>
+<li>測完把 <code>LOG_MS</code> 改回 <code>300000</code>,重新上傳。</li>
+</ul>
+
+<h2 id="s4">第 4 階段:9×15 萬用板佈局與焊接</h2>
+<p>先用鉛筆排好位置並拍照,再依「低到高」的順序焊,每完成一區就用電表檢查一次。板子橫放(15 cm 為寬),約 58×35 孔。</p>
+<p><strong>佈局</strong></p>
+<table><thead><tr><th>區域</th><th>零件</th><th>位置</th></tr></thead><tbody>
+<tr><td>電源軌</td><td>5V 軌、GND 軌</td><td>上緣第 2 排為 5V、下緣倒數第 2 排為 GND,用裸銅線連成一整排</td></tr>
+<tr><td>電源輸入</td><td>J1:KF301-2P(5V、GND)</td><td>左側板邊,開口朝外</td></tr>
+<tr><td>控制</td><td>Nano 母座(每排 10P+5P 拼成 15P)</td><td>中央偏左,兩排之間空 5 孔,USB 口朝左側板邊</td></tr>
+<tr><td>驅動</td><td>IRLZ44N、220Ω、10kΩ</td><td>中央偏右</td></tr>
+<tr><td>風扇輸出</td><td>J2 上風扇、J3 下風扇:KF301-2P,各配一顆二極體</td><td>右側板邊,開口朝外</td></tr>
+<tr><td>探頭輸入</td><td>J4 上探頭、J5 下探頭:KF301-3P,旁邊放 4.7kΩ</td><td>下側板邊,開口朝外</td></tr>
+<tr><td>模式插座</td><td>多出的 5P 排母:D4、D5、D6、GND、GND</td><td>右上角,用公對公杜邦線短接選模式</td></tr>
+</tbody></table>
+<figure>
+<svg viewBox="0 0 760 472" role="img" aria-label="萬用板分區圖" font-size="13">
+<defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="svg-muted"/></marker></defs>
+<rect x="40" y="40" width="680" height="408" rx="8" fill="none" class="svg-line" stroke-width="1.25"/>
+<line x1="56" x2="704" y1="68" y2="68" class="svg-line" stroke-width="2"/><text x="56" y="60" font-size="11.5" class="svg-muted">5V 軌(上緣第 2 排)</text>
+<line x1="56" x2="704" y1="420" y2="420" class="svg-line" stroke-width="2"/><text x="56" y="438" font-size="11.5" class="svg-muted">GND 軌(下緣倒數第 2 排)</text>
+<g fill="none" class="svg-line" stroke-width="1.25"><path d="M400 212H430" marker-end="url(#pa)"/><path d="M568 188H598" marker-end="url(#pa)"/><path d="M568 232H584V260H598" marker-end="url(#pa)"/><path d="M604 334V308H300V282" marker-end="url(#pa)"/><path d="M484 334V308"/><path d="M368 334V308"/></g>
+<g><rect x="56" y="208" width="112" height="56" rx="8" fill="none" class="svg-line" stroke-width="1.25"/><text x="112" y="232" text-anchor="middle" font-weight="600" class="svg-ink">J1 電源輸入</text><text x="112" y="248" text-anchor="middle" font-size="11.5" class="svg-muted">接 MT3608</text></g>
+<g><rect x="184" y="192" width="216" height="88" rx="8" fill="#2f6fdd" fill-opacity=".12" stroke="#2f6fdd" stroke-width="2"/><text x="292" y="216" text-anchor="middle" font-weight="600" class="svg-ink">Arduino Nano</text><text x="292" y="232" text-anchor="middle" font-size="11.5" class="svg-ink">母座:每排 10P+5P=15P</text><text x="292" y="248" text-anchor="middle" font-size="11.5" class="svg-ink">兩排之間空 5 孔</text><text x="292" y="264" text-anchor="middle" font-size="11.5" class="svg-ink">USB 口朝左</text></g>
+<g><rect x="432" y="176" width="136" height="72" rx="8" fill="none" class="svg-line" stroke-width="1.25"/><text x="500" y="200" text-anchor="middle" font-weight="600" class="svg-ink">IRLZ44N</text><text x="500" y="216" text-anchor="middle" font-size="11.5" class="svg-muted">G 經 220Ω 接 D3</text><text x="500" y="232" text-anchor="middle" font-size="11.5" class="svg-muted">G 經 10kΩ 接 GND</text></g>
+<g><rect x="600" y="84" width="104" height="56" rx="8" fill="none" class="svg-line" stroke-width="1.25"/><text x="652" y="108" text-anchor="middle" font-weight="600" class="svg-ink">模式插座</text><text x="652" y="124" text-anchor="middle" font-size="11.5" class="svg-muted">D4 D5 D6 GND</text></g>
+<g><rect x="600" y="160" width="104" height="56" rx="8" fill="none" class="svg-line" stroke-width="1.25"/><text x="652" y="184" text-anchor="middle" font-weight="600" class="svg-ink">J2 上風扇</text><text x="652" y="200" text-anchor="middle" font-size="11.5" class="svg-muted">附二極體</text></g>
+<g><rect x="600" y="232" width="104" height="56" rx="8" fill="none" class="svg-line" stroke-width="1.25"/><text x="652" y="256" text-anchor="middle" font-weight="600" class="svg-ink">J3 下風扇</text><text x="652" y="272" text-anchor="middle" font-size="11.5" class="svg-muted">附二極體</text></g>
+<g><rect x="320" y="336" width="96" height="56" rx="8" fill="none" class="svg-line" stroke-width="1.25"/><text x="368" y="360" text-anchor="middle" font-weight="600" class="svg-ink">4.7kΩ</text><text x="368" y="376" text-anchor="middle" font-size="11.5" class="svg-muted">D2 ↔ 5V</text></g>
+<g><rect x="432" y="336" width="104" height="56" rx="8" fill="none" class="svg-line" stroke-width="1.25"/><text x="484" y="360" text-anchor="middle" font-weight="600" class="svg-ink">J4 上探頭</text><text x="484" y="376" text-anchor="middle" font-size="11.5" class="svg-muted">VCC、DQ、GND</text></g>
+<g><rect x="552" y="336" width="104" height="56" rx="8" fill="none" class="svg-line" stroke-width="1.25"/><text x="604" y="360" text-anchor="middle" font-weight="600" class="svg-ink">J5 下探頭</text><text x="604" y="376" text-anchor="middle" font-size="11.5" class="svg-muted">VCC、DQ、GND</text></g>
+</svg>
+<figcaption>萬用板分區 · 9×15 cm。端子全部靠板邊、開口朝外;Nano 的 D3 往右經 MOSFET 接兩個風扇端子,兩個探頭端子由下方經 4.7kΩ 上拉後接 D2。</figcaption>
+</figure>
+<p><strong>焊接順序</strong></p>
+<ul class="check">
+<li>1. 所有零件插上板子(先不焊),鉛筆在背面標記位置,拍正反面照片。</li>
+<li>2. Nano 母座:Nano 插在兩排母座上,整組放上板子,先焊四個角固定,確認不歪再焊其餘腳;焊完拔下 Nano,之後焊接都不插 Nano。</li>
+<li>3. 電源軌:裸銅線(或學校的黃色銅線剝皮)沿上排焊成 5V 軌、下排焊成 GND 軌。</li>
+<li>4. 電阻 ×3 貼板橫躺;二極體 ×2 銀線端朝 5V 軌。</li>
+<li>5. KF301 端子 ×5,開口朝板外。</li>
+<li>6. IRLZ44N,字面朝外、腳離板約 3 mm。</li>
+<li>7. 模式插座(5P 排母)。</li>
+<li>8. 背面連線,依下表一條一條焊,焊完就在表上打勾。</li>
+</ul>
+<table><thead><tr><th>從</th><th>到</th></tr></thead><tbody>
+<tr><td>J1 5V</td><td>5V 軌</td></tr><tr><td>J1 GND</td><td>GND 軌</td></tr>
+<tr><td>Nano 5V 腳</td><td>5V 軌</td></tr><tr><td>Nano GND 腳</td><td>GND 軌</td></tr>
+<tr><td>J4、J5 的 VCC</td><td>5V 軌</td></tr><tr><td>J4、J5 的 GND</td><td>GND 軌</td></tr>
+<tr><td>J4、J5 的 DQ</td><td>Nano D2</td></tr><tr><td>4.7kΩ</td><td>一端 D2、另一端 5V 軌</td></tr>
+<tr><td>Nano D3</td><td>220Ω → IRLZ44N 的 G</td></tr><tr><td>IRLZ44N 的 G</td><td>10kΩ → GND 軌</td></tr>
+<tr><td>IRLZ44N 的 S</td><td>GND 軌</td></tr><tr><td>J2、J3 的 +</td><td>5V 軌</td></tr>
+<tr><td>J2、J3 的 −</td><td>IRLZ44N 的 D</td></tr><tr><td>二極體 ×2</td><td>銀線端接 5V 軌、另一端接 D(各跨一個風扇端子)</td></tr>
+<tr><td>模式插座</td><td>D4、D5、D6、GND、GND</td></tr>
+</tbody></table>
+<p>在板子正面用麥克筆寫上每個端子的腳位順序(J4、J5 統一為 VCC、DQ、GND),之後接線才不會接反。</p>
+<p><strong>焊完檢查(不插 Nano)</strong></p>
+<ul class="check">
+<li>蜂鳴檔:5V 軌對 GND 軌不響;D 對 GND 不響。</li>
+<li>歐姆檔:D2 對 5V 軌約 4.7kΩ。</li>
+<li>手電筒照背面,相鄰焊點沒有錫橋。</li>
+<li>接上 MT3608 與電池:母座的 5V 腳對 GND 量到 5.0V。</li>
+<li>斷電後插上 Nano、接探頭與風扇,重做一次第 3 階段的功能測試。</li>
+<li>之後只要接 USB(上傳程式或倒資料),一律先取下電池。</li>
+</ul>
+
+<h2 id="s5">第 5 階段:箱體加工</h2>
+<p>風扇採中央配置:上風扇綁在冷卻架正中央下方往下吹,下風扇放在箱底右下角往左吹;箱壁除了一個線孔,不開任何孔。</p>
+<figure>
+<svg viewBox="0 0 760 320" role="img" aria-label="保冷箱正面剖面圖" font-size="13">
+<defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f6fdd"/></marker></defs>
+<rect x="108" y="20" width="430" height="262" rx="4" fill="none" class="svg-line" stroke-width="1.25"/>
+<rect x="120" y="32" width="406" height="238" fill="none" class="svg-line" stroke-width="1"/>
+<line x1="148" x2="498" y1="144" y2="144" class="svg-line" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="156" y="102" width="134" height="40" rx="6" fill="#2f6fdd" fill-opacity=".12" stroke="#2f6fdd" stroke-width="1.25"/><text x="223" y="126" text-anchor="middle" class="svg-ink">保冷劑</text>
+<rect x="356" y="102" width="134" height="40" rx="6" fill="#2f6fdd" fill-opacity=".12" stroke="#2f6fdd" stroke-width="1.25"/><text x="423" y="126" text-anchor="middle" class="svg-ink">保冷劑</text>
+<text x="323" y="82" text-anchor="middle" font-size="11.5" class="svg-muted">吸氣口</text>
+<rect x="295" y="146" width="56" height="28" rx="4" fill="none" class="svg-line" stroke-width="1.25"/><text x="323" y="164" text-anchor="middle" font-size="11.5" class="svg-ink">上風扇</text>
+<rect x="200" y="230" width="100" height="36" rx="6" fill="none" class="svg-line" stroke-width="1.25"/><text x="250" y="252" text-anchor="middle" class="svg-ink">物品</text>
+<rect x="470" y="200" width="28" height="56" rx="4" fill="none" class="svg-line" stroke-width="1.25"/>
+<g fill="none" stroke="#2f6fdd" stroke-width="1.5"><path d="M323 94V138" marker-end="url(#aa)"/><path d="M323 176V210" marker-end="url(#aa)"/><path d="M466 220H134V100" marker-end="url(#aa)"/></g>
+<circle cx="183" cy="188" r="5" fill="none" class="svg-line" stroke-width="1.5"/><text x="183" y="176" text-anchor="middle" font-size="11.5" class="svg-ink">上探頭</text>
+<circle cx="162" cy="246" r="5" fill="none" class="svg-line" stroke-width="1.5"/><text x="162" y="266" text-anchor="middle" font-size="11.5" class="svg-ink">下探頭</text>
+<circle cx="532" cy="52" r="3" class="svg-muted"/><line x1="538" x2="546" y1="52" y2="52" class="svg-line"/><text x="550" y="56" font-size="11.5" class="svg-ink">線孔:只開這一個,穿線後封死</text>
+<line x1="500" x2="546" y1="144" y2="144" class="svg-line" stroke-dasharray="3 3"/><text x="550" y="148" font-size="11.5" class="svg-ink">冷卻架:兩側各留 2 cm 回風縫</text>
+<line x1="500" x2="546" y1="228" y2="228" class="svg-line" stroke-dasharray="3 3"/><text x="550" y="232" font-size="11.5" class="svg-ink">下風扇:往左吹,墊高約 1 cm</text>
+<line x1="92" x2="92" y1="144" y2="270" class="svg-line"/><line x1="86" x2="98" y1="144" y2="144" class="svg-line"/><line x1="86" x2="98" y1="270" y2="270" class="svg-line"/><text x="84" y="211" text-anchor="end" font-size="11.5" class="svg-muted">約 9 cm</text>
+</svg>
+<figcaption>保冷箱正面剖面 · 中央配置風扇。上風扇從保冷劑中央的吸氣口抽冷空氣往下吹,下風扇把箱底空氣推向左側,再從冷卻架兩側的縫隙回到保冷劑;圖中只畫左側回風,右側縫隙同樣會回風。</figcaption>
+</figure>
+<p><strong>箱內高度分配(以內高 17 cm 為例,依實測調整)</strong></p>
+<table><thead><tr><th>由下往上</th><th>高度</th></tr></thead><tbody>
+<tr><td>物品區(含下風扇)</td><td>約 9 cm</td></tr><tr><td>冷卻架(含架腳)</td><td>約 1.5 cm</td></tr>
+<tr><td>保冷劑(平放)</td><td>約 3 cm</td></tr><tr><td>上方空間</td><td>約 3 cm</td></tr>
+</tbody></table>
+<p><strong>內襯與冷卻架</strong></p>
+<ul class="check">
+<li>量箱子實際內徑長×寬×高並記錄(B04 標示約 41×29×17 cm)。</li>
+<li>箱內擦乾淨、擦乾。</li>
+<li>鋁箔膠帶橫向一條條貼滿四面內壁、底部和蓋子內側,每條重疊約 1 cm,邊角壓平。</li>
+<li>做 4 根約 9 cm 高的支柱(保麗龍塊、倒扣的紙杯或空的小塑膠瓶皆可),熱熔膠黏在箱底四角。</li>
+<li>冷卻架放上支柱,確認不晃;兩個長邊與箱壁各留約 2 cm 縫,這是空氣回到上層的通道。</li>
+</ul>
+<p><strong>風扇安裝</strong></p>
+<ul class="check">
+<li>上風扇:用束帶綁在冷卻架正中央的下方,出風面朝下(看第 2 階段貼的箭頭)。</li>
+<li>放保冷劑時,冷卻架中央留約 5×5 cm 空位,讓上風扇吸得到冷空氣。</li>
+<li>下風扇:放在箱底右下角、離右壁約 2 cm,出風面朝左;底下墊約 1 cm 的保麗龍塊,用熱熔膠固定。</li>
+<li>上風扇出風口正下方留約 3 cm 空間,物品不要擋住;下風扇往左的路線上也不要擺物品。</li>
+</ul>
+<p><strong>探頭固定</strong></p>
+<ul class="check">
+<li>上探頭:冷卻架下方約 3 cm、離中央約 10 cm,不要正對上風扇出風口。</li>
+<li>下探頭:箱底左側、離底約 2 cm、離壁約 3 cm。</li>
+<li>用束帶把探頭線綁在支柱或冷卻架上,金屬頭懸空,不碰箱壁、保冷劑和物品。</li>
+<li>量好兩支探頭到箱底的高度並記錄,作品說明書會用到。</li>
+</ul>
+<p><strong>線孔</strong></p>
+<ul class="check">
+<li>在右側箱壁、蓋子下方約 3 cm 處,用十字起子旋轉戳出一個約 1.2 cm 的孔(4 條線都要穿過)。不要用烙鐵燙保麗龍,會產生有毒煙。</li>
+<li>2 條風扇線、2 條探頭線從孔穿出,箱內留足夠長度,不要拉緊。</li>
+<li>孔的內外兩側用熱熔膠填滿,再各貼一塊鋁箔膠帶封口。</li>
+<li>箱內的線用鋁箔膠帶貼在牆上,不要垂在風道中。</li>
+<li>蓋上蓋子,沿四周檢查有沒有明顯縫隙。</li>
+</ul>
+
+<h2 id="s6">第 6 階段:外部電路安裝與配線</h2>
+<p>萬用板、電池、TP4056、MT3608 都裝在箱外靠線孔那一側;太陽能板放在陽光下,箱子本體放陰影處,避免日曬加熱。</p>
+<ul class="check">
+<li>準備一個小塑膠盒(便當盒或收納盒)裝電路,防潮防撞;沒有的話,直接用雙面膠固定在箱外側壁也可以。</li>
+<li>萬用板背面墊一張紙板再固定,避免焊點碰到金屬或水氣短路。</li>
+<li>電池座、TP4056、MT3608 固定在萬用板旁,TP4056 的 Type-C 口朝外,陰天時可以用充電器補電。</li>
+<li>依序接線並鎖緊:MT3608 的 5V、GND 接 J1;上風扇接 J2;下風扇接 J3;上探頭接 J4;下探頭接 J5(紅 VCC、黃 DQ、黑 GND,照板上寫的順序)。</li>
+<li>每條線鎖完輕拉一下,確認不會脫落。</li>
+<li>線孔外側留一小段餘線再用束帶整理,避免開關蓋或移動箱子時拉扯到焊點。</li>
+<li>太陽能板的長線從陽光處拉到盒子,接 TP4056 的 IN+/IN−。</li>
+<li>盒子位置不要擋住開蓋;開蓋時線不能被拉緊。</li>
+<li>用公對公杜邦線準備好三條模式跳線,收在盒子裡:D4、D5、D6 各一條,另一端接 GND。</li>
+</ul>
+
+<h2 id="s7">第 7 階段:整機通電與試運轉</h2>
+<p>組裝完先空箱測 30 分鐘,再放保冷劑試跑 1 小時,兩關都通過才算實體完成。</p>
+<p><strong>通電前</strong></p>
+<ul class="check">
+<li>電池先不裝:蜂鳴檔量 5V 軌對 GND、D 對 GND,都不能響;電池座正負極方向正確。</li>
+<li>確認上傳的是正式版程式:兩個探頭位址、兩個校正值、<code>PWM_LOW</code> 已填,<code>LOG_MS = 300000</code>。</li>
+</ul>
+<p><strong>空箱測試(30 分鐘)</strong></p>
+<ul class="check">
+<li>裝上電池:TP4056 燈號正常,J1 量到 5.0V,Nano 電源燈亮。</li>
+<li>D5 接 GND 後重開(清空記錄),開機後拔掉 D5。</li>
+<li>手握上探頭:兩顆風扇全速;放開後慢慢降到低速、停止。</li>
+<li>用衛生紙確認上風扇往下吹、下風扇往左吹。</li>
+</ul>
+<p><strong>冷箱試跑(1 小時)</strong></p>
+<ul class="check">
+<li>保冷劑冷凍 24 小時後平放在冷卻架上,中央留風扇吸氣口。</li>
+<li>下層放物品,或用幾瓶裝滿水的寶特瓶當假負載,不擋風道。</li>
+<li>D5 接 GND 重開後拔掉 D5,蓋上蓋子,開始計時。</li>
+<li>開始、15、30、45、60 分鐘各量一次電池電壓並記錄。</li>
+<li>1 小時後:取下電池 → D4 接 GND → USB 接電腦 → 開序列埠(9600)→ 應印出 12 筆資料和 <code>done</code>。沒有輸出就按 Nano 的 RESET 鈕。</li>
+<li>檢查數據:兩個溫度合理、沒有 -127,上下溫差大多在 1.5°C 以內。</li>
+<li>打開蓋子檢查:接頭和端子沒有凝結水滴;摸線孔外側,沒有特別冰的冷氣漏出。</li>
+</ul>
+<p>全部通過,就符合「目前進度與完成標準」的五項條件,實體製作完成。</p>
+
+<h2 id="s-after">完成後:實驗前檢查與拍照紀錄</h2>
+<p>實體完成後就能做正式對照實驗;製作過程每一步都要拍照,作品說明書的「製作過程」會用到。</p>
+<p><strong>要拍的照片</strong></p>
+<ul class="check">
+<li>材料全家福:所有零件排開一起拍。</li>
+<li>冰水校正:兩支探頭泡在冰水杯中。</li>
+<li>麵包板測試電路(上方俯拍)。</li>
+<li>萬用板正面與背面焊點。</li>
+<li>箱內配置:開蓋俯拍冷卻架、兩顆風扇、兩支探頭的位置。</li>
+<li>外部電路盒與太陽能板。</li>
+<li>試運轉時的序列埠畫面截圖,以及倒出的資料。</li>
+</ul>
+<p><strong>正式實驗前</strong></p>
+<ul class="check">
+<li>對照組:D5、D6 接 GND 開機,拔掉 D5、D6 留著(風扇不轉),跑 8 小時後倒資料。</li>
+<li>實驗組:保冷劑重新冷凍 24 小時,放同一位置、相近時段,D5 接 GND 開機後拔掉(風扇依溫差運轉),跑 8 小時後倒資料。</li>
+<li>兩組開始與結束時,都用溫度計記室溫、用電表記電池電壓。</li>
+</ul>
+
+<h2 id="s-faq">常見問題排查</h2>
+<table><thead><tr><th>症狀</th><th>可能原因</th><th>處理方式</th></tr></thead><tbody>
+<tr><td>溫度讀到 -127</td><td>探頭沒接好、位址填錯、缺 4.7kΩ</td><td>檢查 DQ 線與上拉電阻,重讀位址</td></tr>
+<tr><td>握「上」探頭卻是 bottom 在變</td><td>兩個位址填反</td><td>對調 <code>topAddr</code> 與 <code>bottomAddr</code></td></tr>
+<tr><td>風扇完全不轉</td><td>風扇負極沒接到 D、MOSFET 腳位接錯、<code>PWM_LOW</code> 太低</td><td>確認 G、D、S;重做 PWM_LOW 測試</td></tr>
+<tr><td>風扇一直全速</td><td>D 對 GND 短路、校正值錯、溫差真的一直大於 1.5°C</td><td>蜂鳴檔量 D 對 GND;看序列埠溫差</td></tr>
+<tr><td>低速時有嗡嗡聲</td><td>2 線風扇做 PWM 的正常現象</td><td>不影響功能,可把 <code>PWM_LOW</code> 調高一點</td></tr>
+<tr><td>Nano 一直重開</td><td>5V 不足、電池沒電</td><td>量 5V 軌電壓,充電或換電池</td></tr>
+<tr><td>上傳程式失敗</td><td>缺 CH340 驅動、處理器選錯、USB 線只能充電</td><td>裝驅動、處理器選 ATmega328P (Old Bootloader)、換資料線</td></tr>
+<tr><td>倒資料時序列埠沒畫面</td><td>開序列埠時 Nano 重開,錯過輸出</td><td>序列埠開好後按 Nano 的 RESET 鈕</td></tr>
+<tr><td>MT3608 輸出不是 5V</td><td>電位器還沒調到位</td><td>量著電壓慢慢轉,反方向也試試</td></tr>
+<tr><td>電池電壓掉很快</td><td>陰天、太陽能板沒對準陽光、風扇長時間全速</td><td>太陽能板改放直射處;看數據溫差是否一直偏大</td></tr>
+<tr><td>蓋子內側或接頭有水滴</td><td>箱內冷空氣遇到外面濕氣</td><td>接頭用熱熔膠包覆;線孔重新封好</td></tr>
+</tbody></table>
+<p class="meta">程式檔:<a href="cooler_control.ino" download>cooler_control.ino</a></p>
+</main>
+<script>
+(function(){
+  var KEY='cooler-checks';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var items=document.querySelectorAll('ul.check li');
+  items.forEach(function(li,i){
+    var text=li.innerHTML;
+    li.innerHTML='';
+    var box=document.createElement('input');box.type='checkbox';box.id='c'+i;
+    var span=document.createElement('span');span.innerHTML=text;
+    var label=document.createElement('label');label.htmlFor=box.id;label.appendChild(span);
+    li.appendChild(box);li.appendChild(label);
+    if(state[i]){box.checked=true;li.classList.add('done')}
+    box.addEventListener('change',function(){
+      state[i]=box.checked;li.classList.toggle('done',box.checked);
+      try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+    });
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    state={};try{localStorage.removeItem(KEY)}catch(e){}
+    items.forEach(function(li){li.classList.remove('done');li.querySelector('input').checked=false});
+  });
+})();
+</script>
+</body>
+</html>
