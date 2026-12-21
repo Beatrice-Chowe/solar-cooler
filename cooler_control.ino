@@ -1,4 +1,4 @@
-// 智慧均溫保冷箱:依上下溫差控制風扇 + EEPROM 記錄 8 小時數據
+// 智慧均溫保冷箱:依上下溫差控制風扇 + EEPROM 記錄 6 小時數據
 // 接線:DS18B20 資料線 D2(4.7kΩ 上拉)、MOSFET Gate 經 220Ω 接 D9
 #include <OneWire.h>
 #include <DallasTemperature.h>
@@ -27,12 +27,16 @@ const int   PWM_LOW   = 90;   // 實測後改成風扇能穩定轉動的最小�
 
 // ===== 記錄參數 =====
 const unsigned long CTRL_MS = 2000UL;    // 每 2 秒控制一次
-const unsigned long LOG_MS  = 300000UL;  // 每 5 分鐘記一筆(8 小時 96 筆)
+const unsigned long LOG_MS  = 300000UL;  // 每 5 分鐘記一筆
 const int ADDR_COUNT = 0;   // 筆數,2 bytes
 const int ADDR_MODE  = 2;   // 模式,1 byte
 const int ADDR_DATA  = 3;   // 資料起點
-struct Rec { int16_t top; int16_t bottom; uint8_t pwm; };
-const int MAX_REC = (1024 - ADDR_DATA) / sizeof(Rec);  // 約 204 筆
+struct Rec { int16_t top; int16_t bottom; uint8_t pwm; };  // 溫度存 °C × 100
+const int MAX_REC = 73;     // 正式實驗 6 小時:第 0、5、10…360 分鐘共 73 筆,記滿就不再記(風扇照常控制)
+
+// 異常標記:探頭讀到 -127(沒接好或位址錯)時,那支探頭這一筆存 -12700,不存舊溫度或 0。
+// 倒出時該欄顯示 -127.00、溫差欄顯示 ERR;算平均或畫圖前要先剔除這些筆。
+const int16_t ERR_RAW = -12700;
 
 OneWire oneWire(ONE_WIRE_PIN);
 DallasTemperature sensors(&oneWire);
@@ -41,14 +45,30 @@ uint16_t count = 0;
 bool noFan = false;
 int pwm = 0;
 float tTop = 0, tBottom = 0;
+bool topOk = false, bottomOk = false;   // 最近一次讀值是否有效
 unsigned long lastCtrl = 0, lastLog = 0;
 
-void printRow(unsigned long minute, float a, float b, int p) {
-  Serial.print(minute); Serial.print(",");
-  Serial.print(a);      Serial.print(",");
-  Serial.print(b);      Serial.print(",");
-  Serial.print(abs(a - b)); Serial.print(",");
-  Serial.println(p);
+// 第 i 筆(從 0 起算)印成一行:min,top,bottom,diff,pwm
+void printRow(uint16_t i, const Rec &r) {
+  Serial.print(i * LOG_MS / 60000UL); Serial.print(",");
+  Serial.print(r.top / 100.0);        Serial.print(",");
+  Serial.print(r.bottom / 100.0);     Serial.print(",");
+  if (r.top == ERR_RAW || r.bottom == ERR_RAW) Serial.print("ERR");
+  else Serial.print(abs(r.top - r.bottom) / 100.0);
+  Serial.print(",");
+  Serial.println(r.pwm);
+}
+
+// 把最近一次讀值存成下一筆;異常的探頭存 ERR_RAW
+void saveRecord() {
+  Rec r;
+  r.top    = topOk    ? (int16_t)(tTop * 100)    : ERR_RAW;
+  r.bottom = bottomOk ? (int16_t)(tBottom * 100) : ERR_RAW;
+  r.pwm    = (uint8_t)pwm;
+  EEPROM.put(ADDR_DATA + count * sizeof(Rec), r);
+  printRow(count, r);                      // 有接 USB 時同步顯示
+  count++;
+  EEPROM.put(ADDR_COUNT, count);
 }
 
 void dumpData() {
@@ -59,7 +79,7 @@ void dumpData() {
   for (uint16_t i = 0; i < count; i++) {
     Rec r;
     EEPROM.get(ADDR_DATA + i * sizeof(Rec), r);
-    printRow((i + 1) * (LOG_MS / 60000UL), r.top / 100.0, r.bottom / 100.0, r.pwm);
+    printRow(i, r);
   }
   Serial.println("done");
 }
@@ -99,11 +119,11 @@ void loop() {
     sensors.requestTemperatures();
     float a = sensors.getTempC(topAddr);
     float b = sensors.getTempC(bottomAddr);
-    bool ok = (a > -100) && (b > -100);    // -127 代表探頭沒接好或位址錯
-    if (ok) {
-      tTop    = a + TOP_OFFSET;
-      tBottom = b + BOTTOM_OFFSET;
-    }
+    topOk    = (a > -100);                 // -127 代表探頭沒接好或位址錯
+    bottomOk = (b > -100);
+    bool ok = topOk && bottomOk;
+    if (topOk)    tTop    = a + TOP_OFFSET;
+    if (bottomOk) tBottom = b + BOTTOM_OFFSET;
 
     int target;
     if (noFan)       target = 0;
@@ -121,15 +141,22 @@ void loop() {
     }
     pwm = target;
     analogWrite(FAN_PIN, pwm);
+
+    // 新一輪的第 0 分鐘:第一次兩支探頭都讀到有效溫度時,立即存第一筆並開始計時
+    if (count == 0) {
+      if (ok) {
+        saveRecord();
+        lastLog = now;
+      } else {                             // 還沒開始記錄;顯示 -127 的就是沒讀到的那支
+        Serial.print("wait,"); Serial.print(a);
+        Serial.print(",");     Serial.println(b);
+      }
+    }
   }
 
-  // ---- 每 5 分鐘:存一筆到 EEPROM ----
-  if (now - lastLog >= LOG_MS && count < MAX_REC) {
-    lastLog = now;
-    Rec r = { (int16_t)(tTop * 100), (int16_t)(tBottom * 100), (uint8_t)pwm };
-    EEPROM.put(ADDR_DATA + count * sizeof(Rec), r);
-    count++;
-    EEPROM.put(ADDR_COUNT, count);
-    printRow(count * (LOG_MS / 60000UL), tTop, tBottom, pwm);  // 有接 USB 時同步顯示
+  // ---- 之後每 5 分鐘:存一筆到 EEPROM ----
+  if (count > 0 && count < MAX_REC && now - lastLog >= LOG_MS) {
+    lastLog += LOG_MS;
+    saveRecord();
   }
 }
